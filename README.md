@@ -20,4 +20,10 @@ The card art and controls are built into the file. You can disconnect from the i
 
 **Save** stores a snapshot in your current browser when local storage is available. Saved tables do not automatically transfer between the website and your downloaded copy.
 
+## License
+
+The original Arcana Canvas oracle card engine, interface and documentation are licensed under the [MIT License](LICENSE). You may use, modify, distribute and sell this software. Keep the copyright and permission notices with copies or substantial portions.
+
+The bundled libraries retain their own licenses. See the `third-party-notices` section of the HTML source. Check the rights to the card artwork separately.
+
 Arcana Canvas · Classic 78 Tarot Engine · 0.9.0
