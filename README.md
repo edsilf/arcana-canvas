@@ -36,4 +36,6 @@ The original Arcana Canvas oracle card engine, interface and documentation are l
 
 The bundled libraries retain their own licenses. See the `third-party-notices` section of the HTML source. Check the rights to the card artwork separately.
 
+**Disclaimer:** For entertainment, informational, educational purposes only. Do your own research. Provided as-is, no warranty, the author accepts no responsibility for any losses, damages, injury caused.
+
 Arcana Canvas · Classic 78 Tarot Engine · 0.9.0
