@@ -1,15 +1,27 @@
 # Arcana Canvas
 
-[Open the table](https://edsilf.github.io/arcana-canvas/) · [Download the offline edition (ZIP)](https://edsilf.github.io/arcana-canvas/Arcana-Canvas-Offline.zip)
+[Play Arcana Canvas](https://edsilf.github.io/arcana-canvas/) · [Open 1.0](https://edsilf.github.io/arcana-canvas/#v1.0) · [Open 0.9](https://edsilf.github.io/arcana-canvas/#v0.9)
 
-Arcana Canvas is a free, interactive tarot table. Draw a single card, try a geometric spread or arrange the cards by hand. The default setup shuffles 33 cards from the full deck of 78 into your playable deck.
+Arcana Canvas is a free, interactive tarot table. Start with a 33-card session drawn from the full deck of 78. Draw one card, choose a spread, or arrange the cards by hand.
+
+## Choose a version
+
+The table opens in **1.0**. Choose **0.9** or **1.0** at the top to switch. Each table stays open as you switch within the same tab. Use **Save** before reloading or closing the tab. Each version has its own save and skin presets in the current browser. Existing 0.9 saves still open in 0.9.
+
+## What's new in 1.0
+
+- **Classic, Luna and Sol** are available beside the help button. Choose one to switch all 78 faces, the back, the table and the menu together without changing the spread.
+- Mix artwork using the four menus. Choose **Customize…** to add your own images. Each menu shows the choice in use, even when several editors are open.
+- **Save** remembers the artwork and layout. To try a different deck size, choose **Customize…** under **Card Front**, open its arrow and enable **Custom #**. A custom deck can have 1–200 slots. Unskinned slots in a nonstandard deck show their numbers.
 
 ## Play offline
 
-1. Download the [offline ZIP](https://edsilf.github.io/arcana-canvas/Arcana-Canvas-Offline.zip) and extract it.
-2. Open `ArcanaCanvas-0.9.0.html` in your browser. Keep that file wherever you want to use it.
+| Edition | Download | File to open after extraction |
+| --- | --- | --- |
+| 1.0 with Classic, Luna and Sol | [1.0 ZIP](https://edsilf.github.io/arcana-canvas/Arcana-Canvas-1.0-Offline.zip) | `ArcanaCanvas-1.0.0.html` |
+| Original 0.9 | [0.9 ZIP](https://edsilf.github.io/arcana-canvas/Arcana-Canvas-Offline.zip) | `ArcanaCanvas-0.9.0.html` |
 
-The card art and controls are built into the file. You can disconnect from the internet before you open it. No account, plugin or server is required.
+Each download is a standalone edition with the artwork built in. Extract the ZIP and open the HTML file in a browser. The version switcher is on the website. Offline play requires no account, plugin, connection or server. Custom images stay on your device.
 
 ## First draw
 
@@ -38,4 +50,4 @@ The bundled libraries retain their own licenses. See the `third-party-notices` s
 
 **Disclaimer:** For entertainment, informational, educational purposes only. Do your own research. Provided as-is, no warranty, the author accepts no responsibility for any losses, damages, injury caused.
 
-Arcana Canvas · Classic 78 Tarot Engine · 0.9.0
+Arcana Canvas · Classic 78 Tarot Engine · 1.0.0 and 0.9.0
