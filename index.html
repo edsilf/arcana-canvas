@@ -11,7 +11,11 @@
 * {box-sizing:border-box}
 :root {color-scheme:dark; font-family:Arial,sans-serif; background:#0d1b2a; color:#f6e8c9}
 body {margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
-header {display:flex; align-items:center; padding:8px clamp(14px,2vw,36px); padding-top:max(8px,env(safe-area-inset-top)); background:#0c131f; border-bottom:1px solid #263244; gap:20px}
+header {display:flex; align-items:center; padding:8px clamp(14px,2vw,36px); padding-top:max(8px,env(safe-area-inset-top)); background:#0c131f; border-bottom:1px solid #263244; gap:20px;
+  position:absolute; inset:0 0 auto; z-index:1; opacity:0; clip-path:inset(0 0 50%)}
+/* Only the upper half receives the initial hover. Keep the full bar usable until exit. */
+header:not([data-open]):not(:has(:focus-visible)) > * {pointer-events:none}
+header[data-open], header:has(:focus-visible) {clip-path:none; opacity:1}
 h1 {font:normal clamp(18px,1.6vw,24px)/1.1 Georgia,"Liberation Serif",serif; letter-spacing:.02em; display:flex; gap:9px; align-items:center; margin:0 auto 0 0; white-space:nowrap}
 h1 svg {width:28px; height:32px; color:#ecca90}
 nav {display:flex; align-items:center; gap:3px; border:1px solid #364358; border-radius:9px; padding:3px; background:#111d2c}
@@ -58,6 +62,26 @@ const editions = {
   '1.0': { page: 'ArcanaCanvas-1.0.0.html', zip: 'Arcana-Canvas-1.0-Offline.zip' }
 };
 const pages = new Map();
+const bar = document.querySelector('header');
+const hideBar = () => bar.removeAttribute('data-open');
+bar.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'touch' && !event.buttons) bar.setAttribute('data-open', '');
+});
+bar.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'touch') hideBar();
+});
+// A touch must reveal the bar before it can activate a version or the download.
+bar.addEventListener('click', event => {
+  if (event.pointerType === 'mouse') return;
+  if (event.target === bar) bar.toggleAttribute('data-open');
+  else if (event.pointerType === 'touch') hideBar();
+});
+// Keep the deck and engine labels just below the hover area on both tables.
+function positionLabels(frame) {
+  const doc = frame.contentDocument;
+  if (doc) doc.documentElement.style.setProperty('--bar-edge', Math.ceil(bar.offsetHeight / 2) + 'px');
+}
+new ResizeObserver(() => pages.forEach(positionLabels)).observe(bar);
 function openTable() {
   const version = location.hash === '#v0.9' ? '0.9' : '1.0';
   const edition = editions[version];
@@ -74,6 +98,15 @@ function openTable() {
   if (!pages.has(version)) {
     const frame = document.createElement('iframe');
     frame.title = 'Arcana Canvas ' + version;
+    frame.addEventListener('load', () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.addEventListener('pointerdown', hideBar, true);
+      const style = doc.createElement('style');
+      style.textContent = '.deck-stack{top:calc(var(--bar-edge) - 6px)} .table-space > .absolute.right-6{top:calc(var(--bar-edge) + 6px)}';
+      doc.head.append(style);
+      positionLabels(frame);
+    });
     frame.src = './' + edition.page;
     document.querySelector('main').append(frame);
     pages.set(version, frame);
