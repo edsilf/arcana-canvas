@@ -11,6 +11,7 @@ The table opens in **1.0**. Choose **0.9** or **1.0** at the top to switch. Each
 ## What's new in 1.0
 
 - **Classic, Luna and Sol** are available beside the help button. Choose one to switch all 78 faces, the back, the table and the menu together without changing the spread.
+- To hide the skin selector, hover just above the upper-right corner of **Sol** and click the small downward triangle. Click or tap the same spot to bring the selector back. You can also use Tab to find the triangle and Enter to toggle it.
 - Mix artwork using the four menus. Choose **Customize…** to add your own images. Each menu shows the choice in use, even when several editors are open.
 - **Save** remembers the artwork and layout. To try a different deck size, choose **Customize…** under **Card Front**, open its arrow and enable **Custom #**. A custom deck can have 1–200 slots. Unskinned slots in a nonstandard deck show their numbers.
 
